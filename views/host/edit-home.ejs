@@ -1,0 +1,203 @@
+<%- include('../partials/head') %>
+
+<style>
+/* RESET */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #dbeafe, #eef2ff);
+  color: #1e293b;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 5rem;
+}
+
+/* TITLE */
+h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  -webkit-background-clip: text;
+  color: transparent;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  animation: fadeDown 0.6s ease-out;
+}
+
+/* FORM CARD */
+main {
+  width: 95%;
+  max-width: 500px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(14px);
+  padding: 2.6rem 2.2rem;
+  border-radius: 20px;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, 0.1);
+  animation: fadeUp 0.7s ease-out;
+}
+
+/* FORM */
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+
+/* INPUT + TEXTAREA */
+input,
+textarea {
+  padding: 14px 16px;
+  border-radius: 12px;
+  font-size: 1rem;
+  border: 1.8px solid #c7d2fe;
+  background: #f1f5f9;
+  transition: 0.3s;
+  resize: none;               /* 🔴 FIXED SIZE */
+}
+
+/* PLACEHOLDER STYLE */
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8;
+}
+
+/* FOCUS EFFECT */
+input:focus,
+textarea:focus {
+  outline: none;
+  border-color: #6366f1;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(99, 102, 241, 0.25);
+  transform: translateY(-2px);
+}
+
+/* TEXTAREA SIZE FIX */
+textarea {
+  min-height: 110px;
+  max-height: 110px;
+  line-height: 1.4;
+}
+
+/* BUTTON */
+button {
+  margin-top: 0.6rem;
+  padding: 14px;
+  border: none;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  color: #fff;
+  font-size: 1.05rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(99, 102, 241, 0.35);
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  main {
+    padding: 2rem 1.6rem;
+  }
+
+  h1 {
+    font-size: 1.6rem;
+  }
+}
+</style>
+
+</head>
+<body>
+  <%- include("../partials/nav") %>
+
+  <h1><%= editing ? "Edit" : "Register" %> Your Home 🏡</h1>
+
+  <main>
+    <form action="/host/<%= editing ? 'edit-home' : 'addedhome' %>" method="POST" enctype="multipart/form-data">
+      <input type="hidden" name="_id" value="<%= editing ? home._id : '' %>">
+
+      <input
+        type="text"
+        name="houseName"
+        value="<%= editing ? home.houseName : '' %>"
+        placeholder="Enter house name..."
+        required
+      />
+
+      <input
+        type="text"
+        name="location"
+        value="<%= editing ? home.location : '' %>"
+        placeholder="Enter location..."
+        required
+      />
+
+      <input
+        type="number"
+        name="price"
+        value="<%= editing ? home.price : '' %>"
+        placeholder="Enter price..."
+        required
+      />
+
+      <input
+        type="number"
+        step="0.1"
+        name="rating"
+        value="<%= editing ? home.rating : '' %>"
+        placeholder="Enter rating (1–5)..."
+        required
+      />
+
+      <input
+        type="file"
+        name="imageUrl"
+        accept="image/jpg, image/jpeg, image/png"
+        placeholder="Enter image URL..."
+      />
+
+      <textarea
+        name="description"
+        placeholder="Describe your home"
+      ><%= editing ? home.description : '' %></textarea>
+
+      <button type="submit">
+        <%= editing ? "Update Home" : "Add Home" %>
+      </button>
+    </form>
+  </main>
+</body>
+</html>

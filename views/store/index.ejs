@@ -1,0 +1,179 @@
+<%- include('../partials/head') %>
+<style>
+  /* RESET */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+  }
+
+  body {
+    background: linear-gradient(135deg, #eef2ff, #f8fafc);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  /* MAIN SECTION */
+  main {
+    width: 90%;
+    max-width: 1300px;
+    margin: 100px auto;
+    text-align: center;
+  }
+
+  main h1 {
+    font-size: 2.4rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    -webkit-background-clip: text;
+    color: transparent;
+    letter-spacing: 0.8px;
+    animation: fadeDown 0.6s ease-out;
+  }
+
+  /* CARD GRID */
+  .card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+    width: 100%;
+  }
+
+  /* CARD */
+  .card {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    border-radius: 18px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    transition: 0.35s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 32px rgba(99, 102, 241, 0.25);
+  }
+
+  .card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+  }
+
+  /* CARD CONTENT */
+  .card-content {
+    padding: 1.3rem 1.4rem;
+    text-align: left;
+  }
+
+  .card-content h2 {
+    font-size: 1.35rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    color: #1e293b;
+  }
+
+  .place {
+    font-size: 1rem;
+    color: #64748b;
+    margin-bottom: 0.6rem;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .card-footer {
+    margin-top: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .price {
+    font-weight: 700;
+    color: #10b981;
+    font-size: 1.1rem;
+  }
+
+  .rating {
+    color: #facc15;
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  /* BOOK BUTTON */
+  button {
+    margin-top: 1rem;
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #4f46e5, #6366f1);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+  }
+
+  button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(99, 102, 241, 0.35);
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 480px) {
+    main {
+      margin: 80px auto;
+    }
+
+    main h1 {
+      font-size: 1.8rem;
+    }
+  }
+</style>
+
+
+  </head>
+
+  <body>
+    <%- include('../partials/nav') %>
+
+    <main>
+      <h1>Available Homes 🏠</h1>
+
+      <div class="card-container">
+        <% homes.forEach(home => { %>
+          <div class="card">
+            <img src="<%= home.imageUrl %>" alt="<%= home.houseName %>">
+            <div class="card-content">
+              <h2><%= home.houseName %></h2>
+              <p class="place">📍 <%= home.location %></p>
+              <div class="card-footer">
+                <p class="price">💰 ₹<%= home.price %></p>
+                <p class="rating">⭐ <%= home.rating %>/5</p>
+              </div>
+              <button>Book</button>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </main>
+  </body>
+</html>
